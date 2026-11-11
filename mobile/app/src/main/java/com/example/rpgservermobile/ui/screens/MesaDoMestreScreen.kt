@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.rpgservermobile.viewmodel.CatalogoViewModel
 import com.example.rpgservermobile.viewmodel.MesaViewModel
 
 data class ModuloHub(val titulo: String, val subtitulo: String, val badge: String, val icon: ImageVector)
@@ -28,6 +29,7 @@ fun MesaDoMestreScreen(
     onNavigateToPersonagens: () -> Unit,
     onNavigateToCatalogo: () -> Unit,
     onNavigateToInventario: () -> Unit,
+    catalogoViewModel: CatalogoViewModel,
     viewModel: MesaViewModel = viewModel()
 ) {
     LaunchedEffect(Unit) {
@@ -100,7 +102,10 @@ fun MesaDoMestreScreen(
                                     when (modulo.titulo) {
                                         "Personagens" -> onNavigateToPersonagens()
                                         "Inventário" -> onNavigateToInventario()
-                                        else -> onNavigateToCatalogo()
+                                        else -> {
+                                            catalogoViewModel.categoriaSelecionada = modulo.titulo
+                                            onNavigateToCatalogo()
+                                        }
                                     }
                                 }
                             )

@@ -23,7 +23,7 @@ import com.example.rpgservermobile.viewmodel.CatalogoViewModel
 @Composable
 fun CatalogoScreen(viewModel: CatalogoViewModel = viewModel()) {
     val categorias = listOf("Armas", "Armaduras", "Escudos", "Raças", "Classes", "Divindades", "Perícias", "Feitiços")
-    var selecionada by remember { mutableStateOf("Armas") }
+    val selecionada = viewModel.categoriaSelecionada
     var showDialog by remember { mutableStateOf(false) }
     var editingId by remember { mutableStateOf<Int?>(null) }
 
@@ -77,7 +77,9 @@ fun CatalogoScreen(viewModel: CatalogoViewModel = viewModel()) {
                         val ativo = cat == selecionada
                         FilterChip(
                             selected = ativo,
-                            onClick = { selecionada = cat },
+                            onClick = { 
+                                viewModel.categoriaSelecionada = cat
+                            },
                             label = { Text(cat, fontSize = 12.sp) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Color(0xFFF59E0B),

@@ -32,6 +32,8 @@ class CatalogoViewModel : ViewModel() {
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    var categoriaSelecionada by mutableStateOf("Armas")
+
     init {
         carregarTudo()
     }
@@ -57,6 +59,13 @@ class CatalogoViewModel : ViewModel() {
         }
     }
 
+    private fun validateResponse(response: retrofit2.Response<*>, actionDesc: String) {
+        if (!response.isSuccessful) {
+            val errorBody = response.errorBody()?.string() ?: "Erro desconhecido"
+            throw Exception("Falha ao $actionDesc (HTTP ${response.code()}): $errorBody")
+        }
+    }
+
     fun criarArma(nome: String, descricao: String, valorAtaque: String) {
         viewModelScope.launch {
             try {
@@ -66,9 +75,11 @@ class CatalogoViewModel : ViewModel() {
                     this.valorAtaque = valorAtaque
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarArma(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarArma(item).execute()
+                    validateResponse(response, "criar arma")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar arma: ${e.message}"
             }
@@ -79,9 +90,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarArma(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarArma(id).execute()
+                    validateResponse(response, "deletar arma")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar arma: ${e.message}"
             }
@@ -97,9 +110,11 @@ class CatalogoViewModel : ViewModel() {
                     this.valorDefesa = valorDefesa
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarArmadura(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarArmadura(item).execute()
+                    validateResponse(response, "criar armadura")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar armadura: ${e.message}"
             }
@@ -110,9 +125,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarArmadura(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarArmadura(id).execute()
+                    validateResponse(response, "deletar armadura")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar armadura: ${e.message}"
             }
@@ -128,9 +145,11 @@ class CatalogoViewModel : ViewModel() {
                     this.valorDefesa = valorDefesa
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarEscudo(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarEscudo(item).execute()
+                    validateResponse(response, "criar escudo")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar escudo: ${e.message}"
             }
@@ -141,9 +160,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarEscudo(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarEscudo(id).execute()
+                    validateResponse(response, "deletar escudo")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar escudo: ${e.message}"
             }
@@ -159,9 +180,11 @@ class CatalogoViewModel : ViewModel() {
                     this.habilidade = habilidade
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarRaca(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarRaca(item).execute()
+                    validateResponse(response, "criar raça")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar raça: ${e.message}"
             }
@@ -172,9 +195,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarRaca(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarRaca(id).execute()
+                    validateResponse(response, "deletar raça")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar raça: ${e.message}"
             }
@@ -189,9 +214,11 @@ class CatalogoViewModel : ViewModel() {
                     this.descricao = descricao
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarClasse(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarClasse(item).execute()
+                    validateResponse(response, "criar classe")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar classe: ${e.message}"
             }
@@ -202,9 +229,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarClasse(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarClasse(id).execute()
+                    validateResponse(response, "deletar classe")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar classe: ${e.message}"
             }
@@ -219,9 +248,11 @@ class CatalogoViewModel : ViewModel() {
                     this.descricao = descricao
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarDivindade(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarDivindade(item).execute()
+                    validateResponse(response, "criar divindade")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar divindade: ${e.message}"
             }
@@ -232,9 +263,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarDivindade(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarDivindade(id).execute()
+                    validateResponse(response, "deletar divindade")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar divindade: ${e.message}"
             }
@@ -249,9 +282,11 @@ class CatalogoViewModel : ViewModel() {
                     this.descricao = descricao
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarPericia(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarPericia(item).execute()
+                    validateResponse(response, "criar perícia")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar perícia: ${e.message}"
             }
@@ -262,9 +297,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarPericia(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarPericia(id).execute()
+                    validateResponse(response, "deletar perícia")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar perícia: ${e.message}"
             }
@@ -279,9 +316,11 @@ class CatalogoViewModel : ViewModel() {
                     this.descricao = descricao
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarFeitico(item).execute()
+                    val response = RpgApiService.Factory.getInstance().criarFeitico(item).execute()
+                    validateResponse(response, "criar feitiço")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao criar feitiço: ${e.message}"
             }
@@ -292,9 +331,11 @@ class CatalogoViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarFeitico(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarFeitico(id).execute()
+                    validateResponse(response, "deletar feitiço")
                 }
                 carregarTudo()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar feitiço: ${e.message}"
             }

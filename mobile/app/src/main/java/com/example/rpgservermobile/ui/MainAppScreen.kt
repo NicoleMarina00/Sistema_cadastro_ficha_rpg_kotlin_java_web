@@ -25,6 +25,7 @@ import com.example.rpgservermobile.viewmodel.PersonagemViewModel
 fun MainAppScreen() {
     val navController = rememberNavController()
     val personagensViewModel: PersonagemViewModel = viewModel()
+    val catalogoViewModel: com.example.rpgservermobile.viewmodel.CatalogoViewModel = viewModel()
 
     Scaffold(
         topBar = { RpgTopAppBar() },
@@ -64,7 +65,8 @@ fun MainAppScreen() {
                                 launchSingleTop = true
                                 restoreState = true
                             }
-                        }
+                        },
+                        catalogoViewModel = catalogoViewModel
                     )
                 }
 
@@ -80,7 +82,7 @@ fun MainAppScreen() {
 
                 // 3. Tela Catálogo de Itens & Regras
                 composable(ScreenRoute.Catalogo.route) {
-                    CatalogoScreen()
+                    CatalogoScreen(viewModel = catalogoViewModel)
                 }
 
                 // 4. Tela Inventário da Party

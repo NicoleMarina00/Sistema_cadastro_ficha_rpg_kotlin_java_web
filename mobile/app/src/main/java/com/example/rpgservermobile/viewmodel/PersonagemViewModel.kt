@@ -75,9 +75,14 @@ class PersonagemViewModel : ViewModel() {
                     this.feiticoJson = feitico
                 }
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().criarPersonagem(novo).execute()
+                    val response = RpgApiService.Factory.getInstance().criarPersonagem(novo).execute()
+                    if (!response.isSuccessful) {
+                        val errorBody = response.errorBody()?.string() ?: "Erro desconhecido"
+                        throw Exception("HTTP ${response.code()}: $errorBody")
+                    }
                 }
                 carregarDados()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao salvar: ${e.message}"
             }
@@ -88,9 +93,14 @@ class PersonagemViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) {
-                    RpgApiService.Factory.getInstance().deletarPersonagem(id).execute()
+                    val response = RpgApiService.Factory.getInstance().deletarPersonagem(id).execute()
+                    if (!response.isSuccessful) {
+                        val errorBody = response.errorBody()?.string() ?: "Erro desconhecido"
+                        throw Exception("HTTP ${response.code()}: $errorBody")
+                    }
                 }
                 carregarDados()
+                errorMessage = null
             } catch (e: Exception) {
                 errorMessage = "Erro ao deletar: ${e.message}"
             }

@@ -134,3 +134,24 @@ Caused by: java.lang.AssertionError: 13
 	at org.h2.mvstore.FileStore.executeFileStoreOperation(FileStore.java:1894)
 	at org.h2.mvstore.MVStore.executeFilestoreOperation(MVStore.java:1044)
 	... 13 more
+2026-11-09 13:48:17.879222-03:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (398)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
+2026-11-09 13:48:28.007938-03:00 jdbc[45]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (297)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
+2026-11-09 13:48:31.921530-03:00 jdbc[45]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (297)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
+2026-11-09 13:48:35.427901-03:00 jdbc[45]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (297)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
+2026-11-09 13:48:35.432903-03:00 jdbc[45]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (297)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
+2026-11-09 13:48:35.455473-03:00 jdbc[45]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (297)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
+2026-11-09 13:48:35.480474-03:00 jdbc[45]: exception
+org.h2.jdbc.JdbcSQLDataException: Value too long for column "DESCRICAO CHARACTER VARYING(255)": "U&'Elfos s\\00e3o um povo m\\00e1gico de gra\\00e7a sobrenatural, vivendo no mundo ... (297)"; SQL statement:
+UPDATE Raca SET NOME = ?, DESCRICAO = ?, HABILIDADE = ? WHERE id = ? [22001-240]
